@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1 - While та Do-While цикли</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .output {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Завдання 1 - Цикли While та Do-While</h1>
+    
+    <div class="container">
+        <h2>Завдання 1: While цикл - непарні числа від 0 до 100</h2>
+        <p>Виведи всі непарні числа в проміжку від 0 до 100</p>
+        <button onclick="task1()">Запустити завдання 1</button>
+        <div id="output1" class="output" style="display:none;"></div>
+    </div>
+
+    <div class="container">
+        <h2>Завдання 2: Do-While цикл - визначення парності</h2>
+        <p>Виведи числа від 0 до 10 з описом (нуль, непарне, парне)</p>
+        <button onclick="task2()">Запустити завдання 2</button>
+        <div id="output2" class="output" style="display:none;"></div>
+    </div>
+
+    <script>
+        function task1() {
+            const output = document.getElementById('output1');
+            output.style.display = 'block';
+            output.innerHTML = '';
+            
+            let html = 'Непарні числа від 0 до 100:<br><br>';
+            let i = 1;
+            let count = 0;
+            
+            while (i <= 100) {
+                if (i % 2 !== 0) {
+                    html += i + ' ';
+                    count++;
+                    if (count % 10 === 0) {
+                        html += '<br>';
+                    }
+                }
+                i++;
+            }
+            
+            html += `<br><br>Всього непарних чисел: ${count}`;
+            output.innerHTML = html;
+            console.log('Завдання 1 виконано');
+        }
+
+        function task2() {
+            const output = document.getElementById('output2');
+            output.style.display = 'block';
+            output.innerHTML = '';
+            
+            let html = 'Числа від 0 до 10:<br><br>';
+            let i = 0;
+            
+            do {
+                let description = '';
+                
+                if (i === 0) {
+                    description = `${i} - це нуль`;
+                } else if (i % 2 === 0) {
+                    description = `${i} - парне число`;
+                } else {
+                    description = `${i} - непарне число`;
+                }
+                
+                html += description + '<br>';
+                i++;
+            } while (i <= 10);
+            
+            output.innerHTML = html;
+            console.log('Завдання 2 виконано');
+        }
+    </script>
+</body>
+</html>
